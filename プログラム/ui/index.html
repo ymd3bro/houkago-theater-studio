@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>放課後シアター スタジオ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/ui/app.ico">
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<div id="app" class="tall">
+  <div id="menubar">
+    <img id="logo" src="/ui/logo.png" alt="">
+    <div id="menus"></div>
+    <input type="text" id="title" placeholder="動画の題名" spellcheck="false">
+    <select id="fmt" title="動画の形"><option value="0">ショート（縦 1080×1920）</option><option value="1">ロング（横 1920×1080）</option></select>
+    <span id="save"></span>
+    <button class="btn pri" id="bExport" title="動画を書き出す（Ctrl+M）">書き出し</button>
+  </div>
+  <div id="work">
+    <section class="panel" id="pLeft">
+      <div class="ph" id="mtabs"><span class="tab" data-t="char">キャラ</span><span class="tab" data-t="bg">背景</span><span class="tab" data-t="bgm">曲</span><span class="tab" data-t="se">効果音</span><span class="tab" data-t="ext" title="抽出ツール（ゲームの素材を取り出すソフト）との連携">抽出</span></div>
+      <div class="ph"><input type="text" id="mq" placeholder="さがす" spellcheck="false"></div>
+      <div class="pb" id="mbody"></div>
+    </section>
+    <div class="gut v" id="g1"></div>
+    <section class="panel" id="pScript">
+      <div class="ph"><b>台本</b><span id="rowsInfo"></span><span class="sp"></span><button class="ib" id="bUndo" title="元に戻す（Ctrl+Z）"></button><button class="ib" id="bRedo" title="やり直す（Ctrl+Y）"></button></div>
+      <div id="addbar">
+        <button class="btn sm" data-add="say" title="Ctrl+Enter">＋ セリフ</button><button class="btn sm" data-add="bg">＋ 場面</button><button class="btn sm" data-add="narr">＋ ナレーション</button><button class="btn sm" data-add="choice">＋ 先生の返事</button>
+        <button class="btn sm" id="bMore">＋ そのほか ▾</button><span style="flex:1"></span><button class="btn sm ghost" id="bAi" title="AI（Gemini か Claude）に台本の下書きを書いてもらいます（Ctrl+G）">AI で書く…</button><button class="btn sm ghost" id="bImport">台本を貼り付けて読み込む…</button>
+      </div>
+      <div id="rows" tabindex="0"><div id="dropline"></div></div>
+    </section>
+    <div class="gut v" id="g2"></div>
+    <div id="pRight">
+      <section class="panel" id="pMon">
+        <div class="ph"><b>モニター</b><span class="sp"></span><span id="monmode"><span class="seg on" data-m="edit" title="編集中の台本を、その場で描いて見ます">編集中</span><span class="seg" data-m="video" title="書き出した動画を再生します">完成動画</span></span></div>
+        <div id="stage"><img id="pv" alt=""><video id="pvv" style="display:none" playsinline></video><div id="pvmsg"></div></div>
+        <div id="transport">
+          <button class="ib" id="tFirst" title="最初へ（Home）"></button><button class="ib" id="tPrev" title="前の行（↑）"></button><button class="ib big" id="tPlay" title="再生・停止（Space）"></button><button class="ib" id="tNext" title="次の行（↓）"></button>
+          <span style="flex:1"></span><span class="tcode" id="tcNow">00:00:00</span><span class="tcode dim" id="tcAll">&nbsp;/ 00:00:00</span>
+        </div>
+        <div id="monbar"><button class="btn sm" id="bVoice">この行の声を聞く</button><button class="btn sm" id="bThumb">サムネイル</button><button class="btn sm" id="bHead">最初のコマ</button></div>
+      </section>
+      <div class="gut" id="g3"></div>
+      <section class="panel" id="pInsp">
+        <div class="ph" id="itabs"><span class="tab on" data-t="row">プロパティ</span><span class="tab" data-t="set">動画の設定</span><span class="tab" data-t="info">情報</span></div>
+        <div class="pb"><div id="insp"></div></div>
+      </section>
+    </div>
+  </div>
+  <div class="gut h" id="g4"></div>
+  <section class="panel" id="pTime">
+    <div class="ph"><b>タイムライン</b><span class="hint" id="tlHint"></span><span class="sp"></span><span class="hint">表示</span><input type="range" id="zoom" min="0" max="100" value="40" title="タイムラインの拡大・縮小（＋ / －）"><button class="btn sm" id="bFit" title="全体を表示（￥）">全体</button></div>
+    <div id="tlwrap">
+      <div id="tlheads"><div></div><div>文字・演出</div><div>セリフ</div><div>場面</div><div>効果音</div><div>BGM</div></div>
+      <div id="tlscroll"><div id="tlin"></div></div>
+    </div>
+  </section>
+  <div id="status"><span id="stInfo"></span><span id="stVoice" class="lk"></span><span id="stWarn" class="lk"></span><span class="sp"></span><span id="stJob" class="lk"></span></div>
+</div>
+<div class="mask" id="mask"><div id="dlg"><div id="dhead"><h3 id="dtitle"></h3><input type="text" id="dq" placeholder="さがす" style="width:260px" spellcheck="false"><button class="btn sm" id="dclose">閉じる</button></div><div id="dbody"></div></div></div>
+<div id="toast"></div>
+<script>window.BA_TOKEN = '__TOKEN__';</script>
+<script src="/ui/app.js"></script>
+<script src="/ui/app3.js"></script>
+<script src="/ui/app4.js"></script>
+<script src="/ui/app5.js"></script>
+<script src="/ui/app6.js"></script>
+<script src="/ui/app2.js"></script>
+</body>
+</html>
